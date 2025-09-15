@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bunny Builder - 3D Adventure Game</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: linear-gradient(135deg, #87CEEB 0%, #98FB98 100%);
+            font-family: 'Arial', sans-serif;
+        }
+        
+        canvas {
+            display: block;
+        }
+        
+        .ui-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+        
+        .inventory-bar {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 5px;
+            pointer-events: auto;
+        }
+        
+        .inventory-slot {
+            width: 50px;
+            height: 50px;
+            background: rgba(0, 0, 0, 0.7);
+            border: 2px solid #fff;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 12px;
+            text-align: center;
+        }
+        
+        .inventory-slot.selected {
+            border-color: #ffff00;
+            box-shadow: 0 0 10px rgba(255, 255, 0, 0.5);
+        }
+        
+        .game-info {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: white;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 15px;
+            border-radius: 10px;
+            pointer-events: auto;
+        }
+        
+        .controls {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 15px;
+            border-radius: 10px;
+            pointer-events: auto;
+            font-size: 14px;
+        }
+        
+        .car-builder {
+            position: absolute;
+            bottom: 100px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            pointer-events: auto;
+            display: none;
+        }
+        
+        .car-builder button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        
+        .car-builder button:hover {
+            background: #45a049;
+        }
+        
+        .car-builder button:disabled {
+            background: #666;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <div class="ui-overlay">
+        <div class="game-info">
+            <h3>🐰 Bunny Builder</h3>
+            <div>Blocks Collected: <span id="blockCount">0</span></div>
+            <div>Status: <span id="gameStatus">Looking for blocks...</span></div>
+            <div>Mode: <span id="gameMode">Hopping</span></div>
+        </div>
+        
+        <div class="controls">
+            <div><strong>Controls:</strong></div>
+            <div>WASD/Arrow Keys - Move</div>
+            <div>Space - Hop/Jump</div>
+            <div>Mouse - Look around</div>
+            <div>Left Click - Collect blocks</div>
+            <div>E - Enter/Exit car</div>
+            <div>H - Choose home (when car is built)</div>
+        </div>
+        
+        <div class="inventory-bar">
+            <div class="inventory-slot selected" id="slot0">Empty</div>
+            <div class="inventory-slot" id="slot1">Empty</div>
+            <div class="inventory-slot" id="slot2">Empty</div>
+            <div class="inventory-slot" id="slot3">Empty</div>
+            <div class="inventory-slot" id="slot4">Empty</div>
+        </div>
+        
+        <div class="car-builder" id="carBuilder">
+            <h4>🚗 Build Convertible Car</h4>
+            <div>Required: 8 blocks</div>
+            <button id="buildCarBtn" disabled>Build Car</button>
+        </div>
+    </div>
+
+    <script src="three.min.js"></script>
+    <script src="js/shaders.js"></script>
+    <script src="js/bunny.js"></script>
+    <script src="js/world.js"></script>
+    <script src="js/car.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
